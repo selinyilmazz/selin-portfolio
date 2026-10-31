@@ -1,0 +1,205 @@
+export type Project = {
+  slug: string;
+  image: string;
+  imagePosition: string;
+  name: string;
+  category: string;
+  description: string;
+  tags: string[];
+  /** Live product / store link. `null` means it isn't ready yet — no
+   *  placeholder or invented URL is ever used here. */
+  url: string | null;
+  /** Public repository link, when there is one to show. */
+  github: string | null;
+  overview: string;
+  problem: string;
+  role: string;
+  howItWorks: string[];
+  keyFeatures: string[];
+  /** Screenshot gallery for the project detail page. `undefined` hides the
+   *  section entirely; an empty array shows an honest "coming soon" state
+   *  instead of fabricated placeholder images. */
+  gallery?: string[];
+  /** Link to a standalone privacy policy page, when the project needs one
+   *  (e.g. a published mobile app with ads). */
+  privacyPolicyUrl?: string;
+};
+
+export const PROJECTS: Project[] = [
+  {
+    slug: 'virexa',
+    image: '/images/projects/virexa.jpg',
+    imagePosition: 'center top',
+    name: 'Virexa',
+    category: 'AI-Powered News Platform',
+    description:
+      'A modern news platform with AI summaries, real-time information and a clean, minimal interface.',
+    tags: ['Next.js', 'Supabase', 'AI'],
+    url: 'https://news.selinyilmaz.dev',
+    github: null,
+    overview:
+      'Virexa is a technology-focused news platform that brings programming, AI, cloud and open-source coverage together in a single, fast-loading feed — built to feel like a proper newsroom rather than a generic aggregator.',
+    problem:
+      "Developers and tech enthusiasts often have to check a dozen different sites and changelogs to stay current. Virexa's goal was to bring that information into one place, summarized and organized so it's actually readable in a few minutes.",
+    role: 'I designed and built Virexa end-to-end — from the content architecture and AI summarization pipeline to the interface itself.',
+    howItWorks: [
+      'Articles and releases are pulled together and organized into sections like AI, Programming, Cloud, Security and Developer Hub.',
+      'AI is used to generate concise summaries so readers can get the gist of a story before deciding to read further.',
+      'Supabase handles data storage behind a Next.js frontend, keeping the site fast and easy to extend.',
+    ],
+    keyFeatures: [
+      'AI-generated article summaries',
+      'Organized topic sections (AI, Programming, Cloud, Security, Games)',
+      'Most-read and latest developer-release tracking',
+      'Clean, minimal, fast-loading interface',
+    ],
+  },
+  {
+    slug: 'aventra',
+    image: '/images/projects/aventra.jpg',
+    imagePosition: 'center 62%',
+    name: 'Aventra',
+    category: 'AI Travel Companion',
+    description:
+      'An AI-powered travel guide and companion — combining AI travel assistance, maps, digital tour guides and a personal travel memory notebook.',
+    tags: ['AI-Powered', 'Travel Tech', 'Maps & Location'],
+    url: 'https://play.google.com/store/apps/details?id=com.aventraapp.aventra&hl=tr',
+    github: null,
+    overview:
+      'Aventra is an AI travel companion app designed to make planning a trip and exploring a destination feel like traveling with a knowledgeable friend, instead of juggling five different apps.',
+    problem:
+      "Planning a trip usually means switching between maps, guidebooks, translation apps and a notes app just to keep track of everything. Aventra's goal was to bring AI-assisted planning, navigation and personal travel journaling into one companion.",
+    role: 'I designed and built Aventra end-to-end, from the product concept to the full app experience.',
+    howItWorks: [
+      'An AI assistant answers travel questions and helps put together an itinerary for the destination.',
+      'Integrated maps and digital tour guide content help travelers navigate and discover points of interest.',
+      'A personal travel memory notebook lets users save photos, notes and highlights from each trip.',
+    ],
+    keyFeatures: [
+      'AI travel assistant for planning and questions',
+      'Maps & points-of-interest guidance',
+      'Digital tour guides for destinations',
+      'Personal travel memory notebook',
+    ],
+  },
+  {
+    slug: 'market-price-comparison',
+    image: '/images/projects/market-price-comparison.jpg',
+    imagePosition: 'center top',
+    name: 'Market Price Comparison',
+    category: 'Web Application',
+    description:
+      'Compare market prices across different platforms with a fast and user-friendly interface.',
+    tags: ['Python', 'FastAPI', 'PostgreSQL'],
+    url: null,
+    github: null,
+    overview:
+      'Market Price Comparison is a web app that lets users build a cart of everyday grocery items and see how the total cost compares across different markets, so they can shop at the best price.',
+    problem:
+      'Grocery prices vary a lot between markets, but comparing them by hand is tedious. The goal was a simple tool where you add the products you actually buy and immediately see which market offers the best total.',
+    role: 'I designed and built this project end-to-end, from the FastAPI backend to the React frontend.',
+    howItWorks: [
+      'Users browse or search products and add the ones they want to compare to a cart.',
+      'The FastAPI + PostgreSQL backend looks up prices for each product across the tracked markets.',
+      'The frontend presents a clear side-by-side comparison so the cheapest overall basket is obvious at a glance.',
+    ],
+    keyFeatures: [
+      'Cart-based multi-product comparison',
+      'Favorites for frequently tracked items',
+      'Dashboard view of price trends',
+      'Simple management view for catalog upkeep',
+    ],
+  },
+  {
+    slug: 'playable-ad-generator',
+    image: '/images/projects/playable-ad-generator.jpg',
+    imagePosition: 'center top',
+    name: 'Playable Ad Generator',
+    category: 'Game Development Tool',
+    description: 'Automation tool for generating playable ads in casual puzzle games.',
+    tags: ['Unity', 'C#', 'Game Dev'],
+    url: 'https://playable.selinyilmaz.dev',
+    github: null,
+    overview:
+      'Playable Ad Generator turns a short text description of a game idea into a working, testable playable ad — going from prompt to a playable build without hand-building it in a game engine every time.',
+    problem:
+      'Producing playable ads for casual games usually means a developer builds each one by hand, which is slow when many variations are needed quickly. The goal was to let someone describe the gameplay in plain language and get a working playable to test.',
+    role: 'Developed in a work/internship context, where I contributed to the automation tooling that turns prompts into playable builds.',
+    howItWorks: [
+      'A short prompt describing the desired gameplay is submitted through the interface.',
+      'An AI model selects matching game assets (characters, enemies, objects, effects, backgrounds) and assembles them into a playable build.',
+      'The generated playable ad can be previewed live, scored for quality, and refined further before export.',
+    ],
+    keyFeatures: [
+      'Prompt-to-playable generation',
+      'AI-assisted asset matching from a shared library',
+      'Live in-browser preview (portrait & landscape)',
+      'AI quality scoring for generated builds',
+    ],
+  },
+  {
+    slug: 'unity-auto-playbot',
+    image: '/images/projects/unity-auto-playbot.jpg',
+    imagePosition: 'center top',
+    name: 'Unity Auto-Playbot',
+    category: 'QA Automation Tool',
+    description:
+      'An automated bot built in Unity that plays through generated playable-ad builds to catch issues early, developed during my internship at Unico.',
+    tags: ['Unity', 'C#', 'Automation'],
+    url: null,
+    github: null,
+    overview:
+      'Unity Auto-Playbot is an automated playtesting tool that runs simulated players — with different behavior profiles — through a game’s levels to measure difficulty, success rate and possible issues before a human ever plays it.',
+    problem:
+      'Manually playtesting every level and variation of a game is slow and inconsistent. The goal was an automated tester that can run many playthroughs quickly and flag levels that are too easy, too hard, or behave unexpectedly.',
+    role: 'Developed during my hardware-team internship at Unico, where I built the automation and reporting side of the tool.',
+    howItWorks: [
+      'Simulated player profiles (careful, normal, impulsive) attempt each level a configurable number of times.',
+      'The engine records steps, wrong moves, difficulty and success rate for every run.',
+      'Results are aggregated into a dashboard comparing profiles and levels, making it easy to spot outliers.',
+    ],
+    keyFeatures: [
+      'Multiple AI player behavior profiles',
+      'Per-level difficulty scoring',
+      'Success-rate and performance dashboards',
+      'Visual profile-vs-level comparison',
+    ],
+  },
+  {
+    slug: 'plates-and-bites',
+    image: '/images/projects/plates-and-bites-cover.png',
+    imagePosition: 'center 38%',
+    name: 'Plates & Bites',
+    category: 'Mobile Game Development',
+    description:
+      'A colorful restaurant management and cooking game where players prepare dishes, unlock recipes, complete missions, upgrade their restaurant and progress through challenging levels.',
+    tags: ['Flutter', 'Dart', 'Flame', 'SharedPreferences'],
+    url: null,
+    github: null,
+    overview:
+      'Plates & Bites is a colorful restaurant management and cooking game where players prepare dishes, unlock recipes and grow their own restaurant from a small kitchen into a thriving business.',
+    problem:
+      'Casual cooking games often feel repetitive once the first few levels are done. The goal with Plates & Bites was a progression loop with enough depth — upgrades, recipes, missions and leagues — to keep players coming back.',
+    role: 'I designed and built Plates & Bites end-to-end using Flutter and the Flame game engine, from the gameplay systems to the restaurant progression and monetization loop.',
+    howItWorks: [
+      'Players cook and prepare dishes to complete orders and unlock new recipes as they progress.',
+      'Earnings from completed orders and daily missions are used to upgrade the restaurant and unlock new content.',
+      'League and achievement systems add longer-term goals on top of the core cooking and management gameplay.',
+    ],
+    keyFeatures: [
+      'Restaurant management and upgrades',
+      'Cooking and food preparation gameplay',
+      'Recipe collection and progression',
+      'Daily rewards and missions',
+      'In-game shop and currency system',
+      'League and achievement systems',
+      'Level progression and unlockable content',
+    ],
+    gallery: [],
+    privacyPolicyUrl: '/plates-and-bites/privacy-policy',
+  },
+];
+
+export function getProject(slug: string): Project | undefined {
+  return PROJECTS.find((project) => project.slug === slug);
+}

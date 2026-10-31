@@ -1,49 +1,30 @@
-import Reveal from './Reveal';
+'use client';
 
-const CERTIFICATIONS = [
-  {
-    title: 'Project Management Fundamentals',
-    org: 'BTK Akademi / ICT Authority',
-    date: 'Nov 2023',
-  },
-  {
-    title: 'Communication & Network Management',
-    org: 'BTK Akademi / ICT Authority',
-    date: 'Mar 2024',
-  },
-  {
-    title: 'Team Building and Management',
-    org: 'BTK Akademi / ICT Authority',
-    date: 'Mar 2024',
-  },
-  {
-    title: 'Public Speaking & Effective Presentation',
-    org: 'BTK Akademi / ICT Authority',
-    date: 'Mar 2024',
-  },
-  {
-    title: 'AI4ResilientYouth Program',
-    org: 'Kodluyoruz · Australian Aid / Australian Embassy Ankara',
-    date: '51 hours',
-  },
-];
+import Reveal from './Reveal';
+import { useLanguage } from '../lib/i18n/LanguageContext';
 
 export default function Certifications() {
+  const { t } = useLanguage();
+
   return (
-    <section id="certifications" className="section-tight bg-cream">
-      <div className="container">
+    <section id="certifications" className="relative section-tight bg-cream">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 -top-10 h-20 overflow-visible bg-gradient-to-b from-cream-soft to-transparent blur-xl sm:-top-14 sm:h-28"
+      />
+      <div className="container relative z-10">
         <Reveal>
           <span className="eyebrow text-stone-dark flex items-center gap-3 mb-4">
-            Certifications
+            {t.certifications.eyebrow}
             <span className="h-px w-10 bg-burgundy inline-block" />
           </span>
         </Reveal>
         <Reveal delay={60}>
-          <h2 className="heading-2 text-ink mb-12">Credentials</h2>
+          <h2 className="heading-2 text-ink mb-12">{t.certifications.heading}</h2>
         </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {CERTIFICATIONS.map((cert, i) => (
+          {t.certifications.items.map((cert, i) => (
             <Reveal key={cert.title} delay={100 + i * 90}>
               <div className="hover-lift relative h-full p-7 rounded-sm border border-stone bg-cream-soft/60 overflow-hidden">
                 <span className="ghost-text absolute -right-2 -bottom-4 text-[6rem] leading-none">

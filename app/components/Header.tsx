@@ -2,20 +2,23 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-
-const NAV_LINKS = [
-  { href: '#hero', label: 'Home', id: 'hero' },
-  { href: '#about', label: 'About', id: 'about' },
-  { href: '#projects', label: 'Projects', id: 'projects' },
-  { href: '#skills', label: 'Skills', id: 'skills' },
-  { href: '#experience', label: 'Experience', id: 'experience' },
-  { href: '#contact', label: 'Contact', id: 'contact' },
-];
+import Magnetic from './Magnetic';
+import { useLanguage } from '../lib/i18n/LanguageContext';
 
 export default function Header() {
+  const { t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState('hero');
+
+  const NAV_LINKS = [
+    { href: '/#hero', label: t.nav.home, id: 'hero' },
+    { href: '/#about', label: t.nav.about, id: 'about' },
+    { href: '/#projects', label: t.nav.projects, id: 'projects' },
+    { href: '/#skills', label: t.nav.skills, id: 'skills' },
+    { href: '/#experience', label: t.nav.experience, id: 'experience' },
+    { href: '/#contact', label: t.nav.contact, id: 'contact' },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -32,9 +35,9 @@ export default function Header() {
   }, [menuOpen]);
 
   useEffect(() => {
-    const sections = NAV_LINKS.map((item) => document.getElementById(item.id)).filter(
-      (el): el is HTMLElement => el !== null
-    );
+    const sections = ['hero', 'about', 'projects', 'skills', 'experience', 'contact']
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
     if (sections.length === 0) return;
 
     const observer = new IntersectionObserver(
@@ -59,33 +62,39 @@ export default function Header() {
       }`}
     >
       <div className="container flex items-center justify-between py-5">
-        <Link href="#hero" className="font-serif text-xl font-semibold tracking-tight text-ink">
+        <Link href="/" className="font-serif text-xl font-semibold tracking-tight text-ink">
           SY.
         </Link>
 
         <nav className="hidden md:flex items-center gap-9">
           {NAV_LINKS.map((item) => (
-            <a
+            <Magnetic
+              as="a"
               key={item.href}
               href={item.href}
-              className={`nav-link ${activeId === item.id ? 'nav-link-active' : ''}`}
+              strength={0.4}
+              maxOffset={8}
+              className={`nav-link inline-block ${activeId === item.id ? 'nav-link-active' : ''}`}
             >
               {item.label}
-            </a>
+            </Magnetic>
           ))}
         </nav>
 
         <div className="hidden md:flex items-center gap-4">
-          <a
-            href="/cv.pdf"
+          <Magnetic
+            as="a"
+            href="/Selin_Yilmaz_CV.pdf"
             download
+            strength={0.3}
+            maxOffset={10}
             className="button-primary !py-2.5 !px-5 text-sm"
           >
-            Download CV
+            {t.nav.downloadCV}
             <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
             </svg>
-          </a>
+          </Magnetic>
         </div>
 
         <button
@@ -121,12 +130,12 @@ export default function Header() {
             </a>
           ))}
           <a
-            href="/cv.pdf"
+            href="/Selin_Yilmaz_CV.pdf"
             download
             onClick={() => setMenuOpen(false)}
             className="mt-4 button-primary"
           >
-            Download CV
+            {t.nav.downloadCV}
           </a>
         </div>
       </div>

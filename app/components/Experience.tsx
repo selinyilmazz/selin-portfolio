@@ -1,40 +1,31 @@
-import Reveal from './Reveal';
+'use client';
 
-const EXPERIENCE = [
-  {
-    role: 'Hardware Team Intern',
-    org: 'Unico',
-    period: '2026 — Present',
-    description:
-      'Interning on the hardware team, working remotely from the Netherlands. Ramping up on Proxmox VE and self-hosted GitHub Actions runners while following project work led by the team lead.',
-    tags: ['Proxmox VE', 'GitHub Actions', 'Linux'],
-  },
-  {
-    role: 'Unity Developer',
-    org: 'Independent Projects',
-    period: '2022 — 2023',
-    description: 'Created interactive playable ads and game prototypes.',
-    tags: ['Unity', 'C#'],
-  },
-];
+import Reveal from './Reveal';
+import { useLanguage } from '../lib/i18n/LanguageContext';
 
 export default function Experience() {
+  const { t } = useLanguage();
+
   return (
-    <section id="experience" className="section bg-cream">
-      <div className="container">
+    <section id="experience" className="relative section bg-cream">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 -top-10 h-20 overflow-visible bg-gradient-to-b from-cream-soft to-transparent blur-xl sm:-top-14 sm:h-28"
+      />
+      <div className="container relative z-10">
         <Reveal>
           <span className="eyebrow text-stone-dark flex items-center gap-3 mb-4">
-            Experience
+            {t.experience.eyebrow}
             <span className="h-px w-10 bg-burgundy inline-block" />
           </span>
         </Reveal>
         <Reveal delay={60}>
-          <h2 className="heading-2 text-ink mb-12">Where I&apos;ve Worked</h2>
+          <h2 className="heading-2 text-ink mb-12">{t.experience.heading}</h2>
         </Reveal>
 
         <div className="relative max-w-3xl">
           <span className="hidden sm:block absolute left-[5px] top-2 bottom-2 w-px bg-stone" />
-          {EXPERIENCE.map((item, i) => (
+          {t.experience.items.map((item, i) => (
             <Reveal key={item.role} delay={100 + i * 120}>
               <div className="relative sm:pl-12 pb-12 last:pb-0">
                 <span className="hidden sm:block absolute left-0 top-1.5 h-2.5 w-2.5 rounded-full bg-burgundy ring-4 ring-cream" />
@@ -45,7 +36,7 @@ export default function Experience() {
                 </div>
                 <p className="body-text text-ink/75 mb-4 max-w-xl">{item.description}</p>
                 <div className="flex flex-wrap gap-2">
-                  {item.tags.map((tag) => (
+                  {EXPERIENCE_TAGS[i].map((tag) => (
                     <span key={tag} className="tag-pill text-xs">
                       {tag}
                     </span>
@@ -59,3 +50,10 @@ export default function Experience() {
     </section>
   );
 }
+
+// Tag stacks are tech/proper nouns — identical in both languages, so they
+// stay outside the translation dictionary and are matched up by index.
+const EXPERIENCE_TAGS: string[][] = [
+  ['Unity', 'C#', 'Playable Ads', 'AI', 'Linux', 'Proxmox', 'GitHub Actions'],
+  ['Unity', 'C#'],
+];

@@ -1,5 +1,7 @@
 import { Metadata } from 'next';
 import { Inter, Fraunces } from 'next/font/google';
+import CursorFX from './components/CursorFX';
+import { LanguageProvider } from './lib/i18n/LanguageContext';
 import './globals.css';
 
 const inter = Inter({
@@ -22,6 +24,18 @@ export const metadata: Metadata = {
     'Portfolio of Selin Yılmaz, a Computer Engineering student building meaningful, user-focused solutions with modern technologies.',
 };
 
+// Applies the stored (or system) theme before the page paints, so there's
+// never a flash of the wrong theme on load or refresh.
+const THEME_BOOTSTRAP = `
+(function () {
+  try {
+    var stored = localStorage.getItem('theme');
+    var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.classList.add('dark');
+  } catch (e) {}
+})();
+`;
+
 export default function RootLayout({
   children,
 }: {
@@ -29,7 +43,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} ${fraunces.variable}`}>
-      <body className="min-h-screen bg-cream text-ink antialiased">{children}</body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
+      </head>
+      <body className="min-h-screen bg-cream text-ink antialiased">
+        <CursorFX />
+        <LanguageProvider>{children}</LanguageProvider>
+      </body>
     </html>
   );
 }

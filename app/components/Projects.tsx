@@ -3,82 +3,27 @@
 import { useEffect, useRef, useState } from 'react';
 import type { MouseEvent as ReactMouseEvent } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import Reveal from './Reveal';
+import Magnetic from './Magnetic';
 import useReducedMotion from './useReducedMotion';
-
-type Project = {
-  image: string;
-  imagePosition: string;
-  name: string;
-  category: string;
-  description: string;
-  tags: string[];
-  /** External link to the live project. `null` means the link isn't ready yet
-   *  (no placeholder/invented URL is used — the card just isn't clickable). */
-  url: string | null;
-};
-
-const PROJECTS: Project[] = [
-  {
-    image: '/images/projects/virexa.jpg',
-    imagePosition: 'center top',
-    name: 'Virexa',
-    category: 'AI-Powered News Platform',
-    description:
-      'A modern news platform with AI summaries, real-time information and a clean, minimal interface.',
-    tags: ['Next.js', 'Supabase', 'AI'],
-    url: 'https://news.selinyilmaz.dev',
-  },
-  {
-    image: '/images/projects/aventra.jpg',
-    imagePosition: 'center 62%',
-    name: 'Aventra',
-    category: 'AI Travel Companion',
-    description:
-      'An AI-powered travel guide and companion — combining AI travel assistance, maps, digital tour guides and a personal travel memory notebook.',
-    tags: ['AI-Powered', 'Travel Tech', 'Maps & Location'],
-    url: 'https://play.google.com/store/apps/details?id=com.aventraapp.aventra&hl=tr',
-  },
-  {
-    image: '/images/projects/market-price-comparison.jpg',
-    imagePosition: 'center top',
-    name: 'Market Price Comparison',
-    category: 'Web Application',
-    description:
-      'Compare market prices across different platforms with a fast and user-friendly interface.',
-    tags: ['Python', 'FastAPI', 'PostgreSQL'],
-    url: null,
-  },
-  {
-    image: '/images/projects/playable-ad-generator.jpg',
-    imagePosition: 'center top',
-    name: 'Playable Ad Generator',
-    category: 'Game Development Tool',
-    description:
-      'Automation tool for generating playable ads in casual puzzle games.',
-    tags: ['Unity', 'C#', 'Game Dev'],
-    url: 'https://playable.selinyilmaz.dev',
-  },
-  {
-    image: '/images/projects/unity-auto-playbot.jpg',
-    imagePosition: 'center top',
-    name: 'Unity Auto-Playbot',
-    category: 'QA Automation Tool',
-    description:
-      'An automated bot built in Unity that plays through generated playable-ad builds to catch issues early, developed during my internship at Unico.',
-    tags: ['Unity', 'C#', 'Automation'],
-    url: null,
-  },
-];
+import { useLanguage } from '../lib/i18n/LanguageContext';
+import { PROJECTS, type Project } from '../lib/projects';
 
 function ProjectCard({
   project,
   index,
   reducedMotion,
+  category,
+  description,
+  viewProjectLabel,
 }: {
   project: Project;
   index: number;
   reducedMotion: boolean;
+  category: string;
+  description: string;
+  viewProjectLabel: string;
 }) {
   const handleMouseMove = (event: ReactMouseEvent<HTMLElement>) => {
     if (reducedMotion) return;
@@ -97,9 +42,15 @@ function ProjectCard({
       : 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
   };
 
-  const cardContent = (
-    <>
-      <div className="relative h-48 sm:h-52 overflow-hidden border-b border-cream/10 bg-ink">
+  return (
+    <Link
+      href={`/projects/${project.slug}`}
+      data-card
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="tilt-card group relative shrink-0 snap-start w-[80vw] sm:w-[360px] rounded-sm border border-band-text/10 bg-band-soft overflow-hidden flex flex-col"
+    >
+      <div className="relative h-48 sm:h-52 overflow-hidden border-b border-band-text/10 bg-band">
         <Image
           src={project.image}
           alt={`${project.name} preview`}
@@ -108,24 +59,22 @@ function ProjectCard({
           style={{ objectPosition: project.imagePosition }}
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.08]"
         />
-        <span className="absolute top-4 left-4 caption text-cream bg-ink/70 px-2.5 py-1 rounded-sm">
+        <span className="absolute top-4 left-4 caption text-band-text bg-band/70 px-2.5 py-1 rounded-sm">
           {String(index + 1).padStart(2, '0')}
         </span>
-        {project.url && (
-          <span className="absolute top-4 right-4 h-8 w-8 rounded-full border border-cream/30 bg-ink/50 flex items-center justify-center opacity-0 group-hover:opacity-100 group-hover:border-burgundy group-hover:bg-burgundy transition-all duration-300">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5 text-cream" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M7 7h10v10" />
-            </svg>
-          </span>
-        )}
+        <span className="absolute top-4 right-4 h-8 w-8 rounded-full border border-band-text/30 bg-band/50 flex items-center justify-center opacity-0 group-hover:opacity-100 group-hover:border-burgundy group-hover:bg-burgundy transition-all duration-300">
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5 text-band-text" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </span>
       </div>
 
       <div className="p-6 flex flex-col flex-1">
-        <span className="caption text-burgundy-light mb-2">{project.category}</span>
-        <h3 className="heading-3 text-cream mb-3 text-xl group-hover:text-burgundy-light transition-colors duration-300">
+        <span className="caption text-burgundy-light mb-2">{category}</span>
+        <h3 className="heading-3 text-band-text mb-3 text-xl group-hover:text-burgundy-light transition-colors duration-300">
           {project.name}
         </h3>
-        <p className="text-sm leading-relaxed text-cream/65 mb-6 flex-1">{project.description}</p>
+        <p className="text-sm leading-relaxed text-band-text/65 mb-6 flex-1">{description}</p>
         <div className="flex flex-wrap gap-2 mb-5">
           {project.tags.map((tag) => (
             <span key={tag} className="tag-pill tag-pill-dark text-xs">
@@ -133,57 +82,23 @@ function ProjectCard({
             </span>
           ))}
         </div>
-        <div className="flex items-center gap-2 pt-4 border-t border-cream/10 text-sm">
-          {project.url ? (
-            <span className="flex items-center gap-2 text-cream/80 group-hover:text-burgundy-light transition-colors duration-300">
-              View Project
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1.5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2}
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </span>
-          ) : (
-            <span className="text-cream/40">Link coming soon</span>
-          )}
+        <div className="flex items-center gap-2 pt-4 border-t border-band-text/10 text-sm">
+          <span className="flex items-center gap-2 text-band-text/80 group-hover:text-burgundy-light transition-colors duration-300">
+            {viewProjectLabel}
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1.5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </span>
         </div>
       </div>
-    </>
-  );
-
-  const className =
-    'tilt-card group relative shrink-0 snap-start w-[80vw] sm:w-[360px] rounded-sm border border-cream/10 bg-ink-soft overflow-hidden flex flex-col';
-
-  if (project.url) {
-    return (
-      <a
-        href={project.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-card
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        className={className}
-      >
-        {cardContent}
-      </a>
-    );
-  }
-
-  return (
-    <div
-      data-card
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className={`${className} cursor-default`}
-    >
-      {cardContent}
-    </div>
+    </Link>
   );
 }
 
@@ -191,6 +106,7 @@ export default function Projects() {
   const railRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const reducedMotion = useReducedMotion();
+  const { t } = useLanguage();
 
   const scrollBy = (dir: 1 | -1) => {
     const node = railRef.current;
@@ -245,52 +161,83 @@ export default function Projects() {
   }, []);
 
   return (
-    <section id="projects" className="section bg-ink text-cream">
-      <div className="container">
+    <section id="projects" className="relative section bg-band text-band-text">
+      <svg
+        aria-hidden
+        viewBox="0 0 1440 200"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-x-0 -top-12 h-16 w-full overflow-visible blur-xl sm:-top-20 sm:h-24 md:-top-28 md:h-32"
+      >
+        <defs>
+          <linearGradient id="projectsWaveFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#4a1c29" />
+            <stop offset="55%" stopColor="#2a1512" />
+            <stop offset="100%" style={{ stopColor: 'var(--color-band)' }} />
+          </linearGradient>
+        </defs>
+        <path
+          d="M0,120 C260,170 420,60 700,100 C960,138 1080,50 1440,110 L1440,200 L0,200 Z"
+          fill="url(#projectsWaveFill)"
+        />
+        <path
+          d="M0,90 C260,150 420,40 700,80 C960,118 1080,20 1440,70"
+          fill="none"
+          style={{ stroke: 'var(--color-burgundy-light)' }}
+          strokeOpacity="0.32"
+          strokeWidth="1"
+        />
+        <circle cx="330" cy="150" r="4" style={{ fill: 'var(--color-burgundy)' }} />
+        <circle cx="1080" cy="35" r="4" style={{ fill: 'var(--color-burgundy)' }} />
+      </svg>
+
+      <div className="container relative z-10">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-14">
           <div>
             <Reveal>
-              <span className="eyebrow text-stone flex items-center gap-3 mb-4">
-                Featured Work
+              <span className="eyebrow text-band-text/70 flex items-center gap-3 mb-4">
+                {t.projects.eyebrow}
                 <span className="h-px w-10 bg-burgundy inline-block" />
               </span>
             </Reveal>
             <Reveal delay={80}>
-              <h2 className="heading-2 text-cream mb-5">
-                Projects
+              <h2 className="heading-2 text-band-text mb-5">
+                {t.projects.headingLine1}
                 <br />
-                That Matter
+                {t.projects.headingLine2}
               </h2>
             </Reveal>
             <Reveal delay={140}>
-              <p className="body-text text-cream/70 max-w-md">
-                A collection of projects that reflect my curiosity, technical skills and
-                passion for solving real problems.
-              </p>
+              <p className="body-text text-band-text/70 max-w-md">{t.projects.description}</p>
             </Reveal>
           </div>
 
           <Reveal delay={180} className="flex items-center gap-3 md:mb-1">
-            <button
+            <Magnetic
+              as="button"
               type="button"
-              aria-label="Previous project"
+              aria-label={t.projects.prev}
               onClick={() => scrollBy(-1)}
-              className="h-11 w-11 rounded-full border border-cream/25 flex items-center justify-center hover:border-burgundy hover:bg-burgundy transition-all duration-300 active:scale-95"
+              strength={0.4}
+              maxOffset={8}
+              className="h-11 w-11 rounded-full border border-band-text/25 flex items-center justify-center hover:border-burgundy hover:bg-burgundy transition-all duration-300 active:scale-95"
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
               </svg>
-            </button>
-            <button
+            </Magnetic>
+            <Magnetic
+              as="button"
               type="button"
-              aria-label="Next project"
+              aria-label={t.projects.next}
               onClick={() => scrollBy(1)}
-              className="h-11 w-11 rounded-full border border-cream/25 flex items-center justify-center hover:border-burgundy hover:bg-burgundy transition-all duration-300 active:scale-95"
+              strength={0.4}
+              maxOffset={8}
+              className="h-11 w-11 rounded-full border border-band-text/25 flex items-center justify-center hover:border-burgundy hover:bg-burgundy transition-all duration-300 active:scale-95"
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
               </svg>
-            </button>
+            </Magnetic>
           </Reveal>
         </div>
 
@@ -300,7 +247,15 @@ export default function Projects() {
             className="flex gap-6 overflow-x-auto no-scrollbar pb-4 snap-x snap-mandatory scroll-pl-1"
           >
             {PROJECTS.map((project, i) => (
-              <ProjectCard key={project.name} project={project} index={i} reducedMotion={reducedMotion} />
+              <ProjectCard
+                key={project.slug}
+                project={project}
+                index={i}
+                reducedMotion={reducedMotion}
+                category={t.projects.items[project.slug]?.category ?? project.category}
+                description={t.projects.items[project.slug]?.description ?? project.description}
+                viewProjectLabel={t.projects.viewProject}
+              />
             ))}
           </div>
         </Reveal>
@@ -308,12 +263,12 @@ export default function Projects() {
         <div className="flex items-center justify-center gap-2 mt-9">
           {PROJECTS.map((project, i) => (
             <button
-              key={project.name}
+              key={project.slug}
               type="button"
-              aria-label={`Go to ${project.name}`}
+              aria-label={`${t.projects.viewProject}: ${project.name}`}
               onClick={() => scrollToIndex(i)}
               className={`h-1.5 rounded-full transition-all duration-300 ${
-                activeIndex === i ? 'w-7 bg-burgundy' : 'w-1.5 bg-cream/25 hover:bg-cream/50'
+                activeIndex === i ? 'w-7 bg-burgundy' : 'w-1.5 bg-band-text/25 hover:bg-band-text/50'
               }`}
             />
           ))}
