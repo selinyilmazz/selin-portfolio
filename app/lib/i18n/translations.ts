@@ -173,6 +173,11 @@ const en: TranslationShape = {
         description:
           'A colorful restaurant management and cooking game where players prepare dishes, unlock recipes, complete missions, upgrade their restaurant and progress through challenging levels.',
       },
+      'bus-bloom': {
+        category: 'Mobile Puzzle Game',
+        description:
+          'A colorful bus sorting and logic puzzle game where players organize buses by color and clear stops to progress through increasingly challenging levels.',
+      },
     },
   },
   skills: {
@@ -341,6 +346,11 @@ const tr: TranslationShape = {
         category: 'Mobil Oyun Geliştirme',
         description:
           'Oyuncuların yemek hazırladığı, tarif açtığı, görevleri tamamladığı, restoranını geliştirdiği ve zorlu seviyelerde ilerlediği renkli bir restoran yönetimi ve yemek pişirme oyunu.',
+      },
+      'bus-bloom': {
+        category: 'Mobil Bulmaca Oyunu',
+        description:
+          'Oyuncuların otobüsleri renklerine göre sıraladığı ve durakları temizleyerek giderek zorlaşan seviyelerde ilerlediği renkli bir sıralama ve mantık bulmacası oyunu.',
       },
     },
   },

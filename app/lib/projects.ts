@@ -23,6 +23,12 @@ export type Project = {
   /** Link to a standalone privacy policy page, when the project needs one
    *  (e.g. a published mobile app with ads). */
   privacyPolicyUrl?: string;
+  /** Optional "Visual Design Approach" section on the detail page.
+   *  `undefined` hides the section entirely. */
+  visualDesignNote?: string;
+  /** Optional "Development Process & Status" section on the detail page.
+   *  `undefined` hides the section entirely. */
+  developmentStatus?: string;
 };
 
 export const PROJECTS: Project[] = [
@@ -197,6 +203,40 @@ export const PROJECTS: Project[] = [
     ],
     gallery: [],
     privacyPolicyUrl: '/plates-and-bites/privacy-policy',
+  },
+  {
+    slug: 'bus-bloom',
+    image: '/images/projects/bus-bloom-cover.png',
+    imagePosition: 'center 35%',
+    name: 'Bus Bloom',
+    category: 'Mobile Puzzle Game',
+    description:
+      'A colorful bus sorting and logic puzzle game where players organize buses by color and clear stops to progress through increasingly challenging levels.',
+    tags: ['Flutter', 'Dart', 'Flame', 'SharedPreferences', 'Google AdMob'],
+    url: null,
+    github: null,
+    overview:
+      'Bus Bloom is a colorful bus sorting and logic puzzle game: players untangle a lot full of mixed-up buses, grouping them by color and clearing stops in the right order to open the way forward.',
+    problem:
+      'Sorting-puzzle games live or die on how satisfying each level feels to untangle. The goal with Bus Bloom was a simple, readable sorting mechanic — dressed in a bright, cheerful spring theme — with enough level variety to stay interesting over time.',
+    role: 'I designed and built Bus Bloom end-to-end using Flutter and the Flame game engine, including the puzzle logic, level progression and AdMob monetization integration.',
+    howItWorks: [
+      'Each level presents a lot of buses in a jumbled order; players tap buses to sort them by color into the correct lanes.',
+      'A level is cleared once every bus is grouped correctly and the stop is clear, unlocking the next, more complex layout.',
+      'Progress is saved locally with SharedPreferences, and Google AdMob (banner, interstitial and rewarded ads) is integrated for monetization.',
+    ],
+    keyFeatures: [
+      'Color-based bus sorting puzzle mechanics',
+      'Progressively challenging level layouts',
+      'Clean, satisfying tap-to-sort interactions',
+      'Bright, spring-themed visual identity',
+      'Local progress saving with SharedPreferences',
+      'Monetized with Google AdMob (banner, interstitial and rewarded ads)',
+    ],
+    gallery: [],
+    privacyPolicyUrl: '/bus-bloom/privacy-policy',
+    visualDesignNote:
+      "Bus Bloom's visual identity leans into a cheerful, spring-themed palette — pastel skies, blossoming pink trees and candy-colored buses in purple, blue, yellow, red and green, set in a clean park-and-bus-stop scene. The chunky, rounded bus shapes and bold bubble-letter logo keep the tone playful and approachable, matching the game's light, friendly puzzle pacing.",
   },
 ];
 

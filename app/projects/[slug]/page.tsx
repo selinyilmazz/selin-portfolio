@@ -121,6 +121,13 @@ export default async function ProjectPage({
                 </ul>
               </Reveal>
 
+              {project.visualDesignNote && (
+                <Reveal as="section" delay={200}>
+                  <h2 className="heading-3 text-ink mb-4">Visual Design Approach</h2>
+                  <p className="body-text text-ink/80">{project.visualDesignNote}</p>
+                </Reveal>
+              )}
+
               {project.gallery !== undefined && (
                 <Reveal as="section" delay={220}>
                   <h2 className="heading-3 text-ink mb-4">Screenshots</h2>
@@ -167,6 +174,13 @@ export default async function ProjectPage({
                       ))}
                     </div>
                   )}
+                </Reveal>
+              )}
+
+              {project.developmentStatus && (
+                <Reveal as="section" delay={240}>
+                  <h2 className="heading-3 text-ink mb-4">Development Process &amp; Status</h2>
+                  <p className="body-text text-ink/80">{project.developmentStatus}</p>
                 </Reveal>
               )}
             </div>
