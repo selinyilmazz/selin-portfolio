@@ -202,7 +202,7 @@ export default async function ProjectPage({
                 </div>
               </Reveal>
 
-              {(project.url || project.github || project.privacyPolicyUrl) && (
+              {(project.url || project.storeLinks || project.github || project.privacyPolicyUrl) && (
                 <Reveal as="section" delay={200} className="flex flex-col gap-3">
                   {project.url && (
                     <a
@@ -217,6 +217,20 @@ export default async function ProjectPage({
                       </svg>
                     </a>
                   )}
+                  {project.storeLinks?.map((store) => (
+                    <a
+                      key={store.href}
+                      href={store.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="button-primary justify-center"
+                    >
+                      {store.label}
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M7 7h10v10" />
+                      </svg>
+                    </a>
+                  ))}
                   {project.github && (
                     <a
                       href={project.github}

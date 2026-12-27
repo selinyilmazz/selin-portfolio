@@ -178,6 +178,11 @@ const en: TranslationShape = {
         description:
           'A colorful bus sorting and logic puzzle game where players organize buses by color and clear stops to progress through increasingly challenging levels.',
       },
+      'cargo-jam': {
+        category: 'Mobile Puzzle Game',
+        description:
+          'A colorful harbor puzzle where players send containers to the ship of the same color before the dock jams. Live on iOS and Android.',
+      },
       'moonbrew': {
         category: 'Mobile Puzzle Game',
         description:
@@ -356,6 +361,11 @@ const tr: TranslationShape = {
         category: 'Mobil Bulmaca Oyunu',
         description:
           'Oyuncuların otobüsleri renklerine göre sıraladığı ve durakları temizleyerek giderek zorlaşan seviyelerde ilerlediği renkli bir sıralama ve mantık bulmacası oyunu.',
+      },
+      'cargo-jam': {
+        category: 'Mobil Bulmaca Oyunu',
+        description:
+          'Oyuncuların konteynerleri, liman tıkanmadan aynı renkteki gemiye gönderdiği renkli bir liman bulmacası. iOS ve Android\'de yayında.',
       },
       'moonbrew': {
         category: 'Mobil Bulmaca Oyunu',

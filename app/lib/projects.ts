@@ -9,6 +9,8 @@ export type Project = {
   /** Live product / store link. `null` means it isn't ready yet — no
    *  placeholder or invented URL is ever used here. */
   url: string | null;
+  /** Store pages, for apps published in more than one store. */
+  storeLinks?: { label: string; href: string }[];
   /** Public repository link, when there is one to show. */
   github: string | null;
   overview: string;
@@ -32,6 +34,143 @@ export type Project = {
 };
 
 export const PROJECTS: Project[] = [
+  {
+    slug: 'cargo-jam',
+    image: '/images/projects/cargo-jam-cover.jpg',
+    imagePosition: 'center top',
+    name: 'Cargo Jam 3D',
+    category: 'Mobile Puzzle Game',
+    description:
+      'A colorful harbor puzzle where players send containers to the ship of the same color before the dock jams. Live on iOS and Android.',
+    tags: ['Flutter', 'Dart', 'Flame', 'iOS', 'Android'],
+    url: null,
+    storeLinks: [
+      { label: 'App Store', href: 'https://apps.apple.com/app/id6819894525' },
+      { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.aventramobile.cargo_jam_3d' },
+    ],
+    github: 'https://github.com/selinyilmazz/cargo-jam-showcase',
+    overview:
+      'Cargo Jam 3D: Dock Rush is a container-sorting puzzle set in a busy harbor. Players tap containers to send them out of the yard, fill each ship with its own color and keep the small holding area from filling up.',
+    problem:
+      'A one-tap puzzle has to be clear in seconds and still ask for planning later on. The goal with Cargo Jam was a simple rule, one color per ship, that keeps getting trickier through limited space, stacked containers and locked containers.',
+    role: 'I developed Cargo Jam 3D using Flutter and the Flame game engine. The game is published on the App Store by Deniz Kilinc and on Google Play by Delsora Studio.',
+    howItWorks: [
+      'Tap a container to send it out of the yard. Each ship takes only containers of its own color.',
+      'Containers that do not match the ship wait in the holding area, where space is limited.',
+      'Levels are generated in code, and a solver checks that each one can be completed.',
+      'Undo, Shuffle and Extra Slot help when a level gets stuck.',
+    ],
+    keyFeatures: [
+      'One-tap container sorting',
+      'Hundreds of solvable levels',
+      'Stacked and locked containers',
+      'Boosters, daily rewards and achievements',
+      'Player profile and in-game shop',
+      'Playable in English, Turkish and Dutch',
+    ],
+    gallery: ['home', 'play', 'win', 'daily'].map((name) => `/images/projects/cargo-jam/${name}.jpg`),
+  },
+  {
+    slug: 'bus-bloom',
+    image: '/images/projects/bus-bloom-cover.png',
+    imagePosition: 'center 35%',
+    name: 'Bus Bloom',
+    category: 'Mobile Puzzle Game',
+    description:
+      'A colorful bus sorting and logic puzzle game where players organize buses by color and clear stops to progress through increasingly challenging levels.',
+    tags: ['Flutter', 'Dart', 'Flame', 'SharedPreferences', 'Google AdMob'],
+    url: null,
+    github: null,
+    overview:
+      'Bus Bloom is a colorful bus sorting and logic puzzle game: players untangle a lot full of mixed-up buses, grouping them by color and clearing stops in the right order to open the way forward.',
+    problem:
+      'Sorting-puzzle games live or die on how satisfying each level feels to untangle. The goal with Bus Bloom was a simple, readable sorting mechanic — dressed in a bright, cheerful spring theme — with enough level variety to stay interesting over time.',
+    role: 'I designed and built Bus Bloom end-to-end using Flutter and the Flame game engine, including the puzzle logic, level progression and AdMob monetization integration.',
+    howItWorks: [
+      'Each level presents a lot of buses in a jumbled order; players tap buses to sort them by color into the correct lanes.',
+      'A level is cleared once every bus is grouped correctly and the stop is clear, unlocking the next, more complex layout.',
+      'Progress is saved locally with SharedPreferences, and Google AdMob (banner, interstitial and rewarded ads) is integrated for monetization.',
+    ],
+    keyFeatures: [
+      'Color-based bus sorting puzzle mechanics',
+      'Progressively challenging level layouts',
+      'Clean, satisfying tap-to-sort interactions',
+      'Bright, spring-themed visual identity',
+      'Local progress saving with SharedPreferences',
+      'Monetized with Google AdMob (banner, interstitial and rewarded ads)',
+    ],
+    gallery: [],
+    privacyPolicyUrl: '/bus-bloom/privacy-policy',
+    visualDesignNote:
+      "Bus Bloom's visual identity leans into a cheerful, spring-themed palette — pastel skies, blossoming pink trees and candy-colored buses in purple, blue, yellow, red and green, set in a clean park-and-bus-stop scene. The chunky, rounded bus shapes and bold bubble-letter logo keep the tone playful and approachable, matching the game's light, friendly puzzle pacing.",
+  },
+  {
+    slug: 'plates-and-bites',
+    image: '/images/projects/plates-and-bites-cover.png',
+    imagePosition: 'center 38%',
+    name: 'Plates & Bites',
+    category: 'Mobile Game Development',
+    description:
+      'A colorful restaurant management and cooking game where players prepare dishes, unlock recipes, complete missions, upgrade their restaurant and progress through challenging levels.',
+    tags: ['Flutter', 'Dart', 'Flame', 'SharedPreferences'],
+    url: null,
+    github: null,
+    overview:
+      'Plates & Bites is a colorful restaurant management and cooking game where players prepare dishes, unlock recipes and grow their own restaurant from a small kitchen into a thriving business.',
+    problem:
+      'Casual cooking games often feel repetitive once the first few levels are done. The goal with Plates & Bites was a progression loop with enough depth — upgrades, recipes, missions and leagues — to keep players coming back.',
+    role: 'I designed and built Plates & Bites end-to-end using Flutter and the Flame game engine, from the gameplay systems to the restaurant progression and monetization loop.',
+    howItWorks: [
+      'Players cook and prepare dishes to complete orders and unlock new recipes as they progress.',
+      'Earnings from completed orders and daily missions are used to upgrade the restaurant and unlock new content.',
+      'League and achievement systems add longer-term goals on top of the core cooking and management gameplay.',
+    ],
+    keyFeatures: [
+      'Restaurant management and upgrades',
+      'Cooking and food preparation gameplay',
+      'Recipe collection and progression',
+      'Daily rewards and missions',
+      'In-game shop and currency system',
+      'League and achievement systems',
+      'Level progression and unlockable content',
+    ],
+    gallery: [],
+    privacyPolicyUrl: '/plates-and-bites/privacy-policy',
+  },
+  {
+    slug: 'moonbrew',
+    image: '/images/projects/moonbrew-cover.jpg',
+    imagePosition: 'center 8%',
+    name: 'Moonbrew',
+    category: 'Mobile Puzzle Game',
+    description:
+      'A moonlit potion-sorting puzzle where players pour colored liquids between bottles, plan around special bottles and restore an old wizard tower.',
+    tags: ['JavaScript', 'HTML5 Canvas', 'Java', 'Android', 'Google AdMob'],
+    url: null,
+    github: 'https://github.com/selinyilmazz/moonbrew-showcase',
+    overview:
+      'Moonbrew is a liquid-sort puzzle set in a wizard\u2019s workshop at night. Players pour layered potions from bottle to bottle until every bottle holds a single color, across 1,000 levels that slowly grow from relaxing to genuinely tricky.',
+    problem:
+      'Many sorting puzzles can be solved without thinking: any pour works sooner or later. The goal with Moonbrew was to make players plan ahead, with limited moves, special bottles that change the rules and levels that look almost won until one wrong pour.',
+    role: 'I led Moonbrew from concept to Android release preparation: game design, level difficulty, visual direction, economy and testing, using AI tools for the artwork and as a development assistant.',
+    howItWorks: [
+      'Tap a bottle, then another, to pour the top color. A bottle is finished when it holds only one color.',
+      'Special bottles such as frozen, chained, cracked or fogged ones each add their own rule and are introduced step by step.',
+      'Every one of the 1,000 levels was checked by a solver, so each can be completed within its move limit.',
+      'Coins earned in levels repair ten places around the wizard tower, which come back to life in color.',
+    ],
+    keyFeatures: [
+      '1,000 solver-checked levels',
+      'Special bottles with their own rules',
+      'Tower restoration as a long-term goal',
+      'Bottle and cork designs to collect',
+      'Daily gifts and star chests',
+      'Playable in English and Turkish',
+    ],
+    gallery: ['title', 'play', 'map', 'tower'].map((name) => `/images/projects/moonbrew/${name}.jpg`),
+    privacyPolicyUrl: '/moonbrew/privacy-policy',
+    developmentStatus: 'Moonbrew is currently being prepared for Google Play.',
+  },
   {
     slug: 'virexa',
     image: '/images/projects/virexa.jpg',
@@ -170,107 +309,6 @@ export const PROJECTS: Project[] = [
       'Success-rate and performance dashboards',
       'Visual profile-vs-level comparison',
     ],
-  },
-  {
-    slug: 'plates-and-bites',
-    image: '/images/projects/plates-and-bites-cover.png',
-    imagePosition: 'center 38%',
-    name: 'Plates & Bites',
-    category: 'Mobile Game Development',
-    description:
-      'A colorful restaurant management and cooking game where players prepare dishes, unlock recipes, complete missions, upgrade their restaurant and progress through challenging levels.',
-    tags: ['Flutter', 'Dart', 'Flame', 'SharedPreferences'],
-    url: null,
-    github: null,
-    overview:
-      'Plates & Bites is a colorful restaurant management and cooking game where players prepare dishes, unlock recipes and grow their own restaurant from a small kitchen into a thriving business.',
-    problem:
-      'Casual cooking games often feel repetitive once the first few levels are done. The goal with Plates & Bites was a progression loop with enough depth — upgrades, recipes, missions and leagues — to keep players coming back.',
-    role: 'I designed and built Plates & Bites end-to-end using Flutter and the Flame game engine, from the gameplay systems to the restaurant progression and monetization loop.',
-    howItWorks: [
-      'Players cook and prepare dishes to complete orders and unlock new recipes as they progress.',
-      'Earnings from completed orders and daily missions are used to upgrade the restaurant and unlock new content.',
-      'League and achievement systems add longer-term goals on top of the core cooking and management gameplay.',
-    ],
-    keyFeatures: [
-      'Restaurant management and upgrades',
-      'Cooking and food preparation gameplay',
-      'Recipe collection and progression',
-      'Daily rewards and missions',
-      'In-game shop and currency system',
-      'League and achievement systems',
-      'Level progression and unlockable content',
-    ],
-    gallery: [],
-    privacyPolicyUrl: '/plates-and-bites/privacy-policy',
-  },
-  {
-    slug: 'bus-bloom',
-    image: '/images/projects/bus-bloom-cover.png',
-    imagePosition: 'center 35%',
-    name: 'Bus Bloom',
-    category: 'Mobile Puzzle Game',
-    description:
-      'A colorful bus sorting and logic puzzle game where players organize buses by color and clear stops to progress through increasingly challenging levels.',
-    tags: ['Flutter', 'Dart', 'Flame', 'SharedPreferences', 'Google AdMob'],
-    url: null,
-    github: null,
-    overview:
-      'Bus Bloom is a colorful bus sorting and logic puzzle game: players untangle a lot full of mixed-up buses, grouping them by color and clearing stops in the right order to open the way forward.',
-    problem:
-      'Sorting-puzzle games live or die on how satisfying each level feels to untangle. The goal with Bus Bloom was a simple, readable sorting mechanic — dressed in a bright, cheerful spring theme — with enough level variety to stay interesting over time.',
-    role: 'I designed and built Bus Bloom end-to-end using Flutter and the Flame game engine, including the puzzle logic, level progression and AdMob monetization integration.',
-    howItWorks: [
-      'Each level presents a lot of buses in a jumbled order; players tap buses to sort them by color into the correct lanes.',
-      'A level is cleared once every bus is grouped correctly and the stop is clear, unlocking the next, more complex layout.',
-      'Progress is saved locally with SharedPreferences, and Google AdMob (banner, interstitial and rewarded ads) is integrated for monetization.',
-    ],
-    keyFeatures: [
-      'Color-based bus sorting puzzle mechanics',
-      'Progressively challenging level layouts',
-      'Clean, satisfying tap-to-sort interactions',
-      'Bright, spring-themed visual identity',
-      'Local progress saving with SharedPreferences',
-      'Monetized with Google AdMob (banner, interstitial and rewarded ads)',
-    ],
-    gallery: [],
-    privacyPolicyUrl: '/bus-bloom/privacy-policy',
-    visualDesignNote:
-      "Bus Bloom's visual identity leans into a cheerful, spring-themed palette — pastel skies, blossoming pink trees and candy-colored buses in purple, blue, yellow, red and green, set in a clean park-and-bus-stop scene. The chunky, rounded bus shapes and bold bubble-letter logo keep the tone playful and approachable, matching the game's light, friendly puzzle pacing.",
-  },
-  {
-    slug: 'moonbrew',
-    image: '/images/projects/moonbrew-cover.jpg',
-    imagePosition: 'center 8%',
-    name: 'Moonbrew',
-    category: 'Mobile Puzzle Game',
-    description:
-      'A moonlit potion-sorting puzzle where players pour colored liquids between bottles, plan around special bottles and restore an old wizard tower.',
-    tags: ['JavaScript', 'HTML5 Canvas', 'Java', 'Android', 'Google AdMob'],
-    url: null,
-    github: null,
-    overview:
-      'Moonbrew is a liquid-sort puzzle set in a wizard\u2019s workshop at night. Players pour layered potions from bottle to bottle until every bottle holds a single color, across 1,000 levels that slowly grow from relaxing to genuinely tricky.',
-    problem:
-      'Many sorting puzzles can be solved without thinking: any pour works sooner or later. The goal with Moonbrew was to make players plan ahead, with limited moves, special bottles that change the rules and levels that look almost won until one wrong pour.',
-    role: 'I led Moonbrew from concept to Android release preparation: game design, level difficulty, visual direction, economy and testing, using AI tools for the artwork and as a development assistant.',
-    howItWorks: [
-      'Tap a bottle, then another, to pour the top color. A bottle is finished when it holds only one color.',
-      'Special bottles such as frozen, chained, cracked or fogged ones each add their own rule and are introduced step by step.',
-      'Every one of the 1,000 levels was checked by a solver, so each can be completed within its move limit.',
-      'Coins earned in levels repair ten places around the wizard tower, which come back to life in color.',
-    ],
-    keyFeatures: [
-      '1,000 solver-checked levels',
-      'Special bottles with their own rules',
-      'Tower restoration as a long-term goal',
-      'Bottle and cork designs to collect',
-      'Daily gifts and star chests',
-      'Playable in English and Turkish',
-    ],
-    gallery: ['title', 'play', 'map', 'tower'].map((name) => `/images/projects/moonbrew/${name}.jpg`),
-    privacyPolicyUrl: '/moonbrew/privacy-policy',
-    developmentStatus: 'Moonbrew is currently being prepared for Google Play.',
   },
 ];
 
