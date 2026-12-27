@@ -238,6 +238,40 @@ export const PROJECTS: Project[] = [
     visualDesignNote:
       "Bus Bloom's visual identity leans into a cheerful, spring-themed palette — pastel skies, blossoming pink trees and candy-colored buses in purple, blue, yellow, red and green, set in a clean park-and-bus-stop scene. The chunky, rounded bus shapes and bold bubble-letter logo keep the tone playful and approachable, matching the game's light, friendly puzzle pacing.",
   },
+  {
+    slug: 'moonbrew',
+    image: '/images/projects/moonbrew-cover.jpg',
+    imagePosition: 'center 8%',
+    name: 'Moonbrew',
+    category: 'Mobile Puzzle Game',
+    description:
+      'A moonlit potion-sorting puzzle where players pour colored liquids between bottles, plan around special bottles and restore an old wizard tower.',
+    tags: ['JavaScript', 'HTML5 Canvas', 'Java', 'Android', 'Google AdMob'],
+    url: null,
+    github: null,
+    overview:
+      'Moonbrew is a liquid-sort puzzle set in a wizard\u2019s workshop at night. Players pour layered potions from bottle to bottle until every bottle holds a single color, across 1,000 levels that slowly grow from relaxing to genuinely tricky.',
+    problem:
+      'Many sorting puzzles can be solved without thinking: any pour works sooner or later. The goal with Moonbrew was to make players plan ahead, with limited moves, special bottles that change the rules and levels that look almost won until one wrong pour.',
+    role: 'I led Moonbrew from concept to Android release preparation: game design, level difficulty, visual direction, economy and testing, using AI tools for the artwork and as a development assistant.',
+    howItWorks: [
+      'Tap a bottle, then another, to pour the top color. A bottle is finished when it holds only one color.',
+      'Special bottles such as frozen, chained, cracked or fogged ones each add their own rule and are introduced step by step.',
+      'Every one of the 1,000 levels was checked by a solver, so each can be completed within its move limit.',
+      'Coins earned in levels repair ten places around the wizard tower, which come back to life in color.',
+    ],
+    keyFeatures: [
+      '1,000 solver-checked levels',
+      'Special bottles with their own rules',
+      'Tower restoration as a long-term goal',
+      'Bottle and cork designs to collect',
+      'Daily gifts and star chests',
+      'Playable in English and Turkish',
+    ],
+    gallery: ['title', 'play', 'map', 'tower'].map((name) => `/images/projects/moonbrew/${name}.jpg`),
+    privacyPolicyUrl: '/moonbrew/privacy-policy',
+    developmentStatus: 'Moonbrew is currently being prepared for Google Play.',
+  },
 ];
 
 export function getProject(slug: string): Project | undefined {

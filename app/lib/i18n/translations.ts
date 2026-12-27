@@ -178,6 +178,11 @@ const en: TranslationShape = {
         description:
           'A colorful bus sorting and logic puzzle game where players organize buses by color and clear stops to progress through increasingly challenging levels.',
       },
+      'moonbrew': {
+        category: 'Mobile Puzzle Game',
+        description:
+          'A moonlit potion-sorting puzzle where players pour colored liquids between bottles, plan around special bottles and restore an old wizard tower.',
+      },
     },
   },
   skills: {
@@ -351,6 +356,11 @@ const tr: TranslationShape = {
         category: 'Mobil Bulmaca Oyunu',
         description:
           'Oyuncuların otobüsleri renklerine göre sıraladığı ve durakları temizleyerek giderek zorlaşan seviyelerde ilerlediği renkli bir sıralama ve mantık bulmacası oyunu.',
+      },
+      'moonbrew': {
+        category: 'Mobil Bulmaca Oyunu',
+        description:
+          'Oyuncuların renkli iksirleri şişeden şişeye dökerek ayırdığı, özel şişelere göre plan yaptığı ve eski bir büyücü kulesini onardığı ay ışığında geçen bir bulmaca oyunu.',
       },
     },
   },
