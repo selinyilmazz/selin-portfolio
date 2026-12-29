@@ -7,10 +7,10 @@ import Reveal from '@/app/components/Reveal';
 export const metadata: Metadata = {
   title: 'Plates & Bites — Privacy Policy',
   description:
-    'Privacy Policy for Plates & Bites, a mobile game by Selin Yılmaz: what information is processed, how AdMob advertising works in the app, and your choices.',
+    'Privacy Policy for Plates & Bites, a mobile game by Selin Yılmaz: what information is processed, how advertising and purchases work in the app, and your choices.',
 };
 
-const LAST_UPDATED = 'October 31, 2026';
+const LAST_UPDATED = 'December 29, 2026';
 const CONTACT_EMAIL = 'sselinyilmazz01@gmail.com';
 
 function Section({
@@ -63,125 +63,67 @@ export default function PlatesAndBitesPrivacyPolicy() {
           <div className="flex flex-col gap-12">
             <Section title="Introduction" delay={0}>
               <p>
-                This Privacy Policy explains how Plates &amp; Bites (&ldquo;the app&rdquo;, &ldquo;we&rdquo;,
-                &ldquo;our&rdquo;), developed by Selin Yılmaz, handles information when you play. Plates &amp;
-                Bites is built with Flutter and the Flame game engine, and it uses the SharedPreferences local
-                storage mechanism to save your in-game progress directly on your device.
+                This Privacy Policy explains how Plates &amp; Bites (&ldquo;the app&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;), a mobile game for Android developed by Selin Yılmaz, handles information when you play.
               </p>
               <p>
-                This policy is written to be accurate to the app&rsquo;s actual, verified behavior. Anywhere the
-                behavior has not yet been fully confirmed, that is called out explicitly below rather than
-                described as fact.
+                Plates &amp; Bites is a cooking game for players aged 13 and over. It is not directed at children.
               </p>
             </Section>
 
-            <Section title="Information We Collect" delay={40}>
+            <Section title="Information the App Handles" delay={40}>
               <p>
-                <strong className="text-ink">Game progress (stored locally only).</strong> Your restaurant
-                progress, recipes, missions, levels, and in-game currency are saved using SharedPreferences,
-                which stores this data locally on your device. This data is not transmitted to or collected by
-                the developer.
+                <strong className="text-ink">Game progress (on your device).</strong> Your restaurant progress, recipes, missions, levels, in-game currency and settings are saved in the app&rsquo;s storage on your device. The developer has no server for player data and does not receive it. If backup is turned on in your Android settings, Google may include this data in your own device backup.
               </p>
               <p>
-                <strong className="text-ink">Advertising data (collected by Google AdMob).</strong> If the app
-                displays ads through Google AdMob, AdMob and Google may automatically collect certain
-                information to serve and measure ads, which can include your advertising identifier (such as
-                the Google Advertising ID), IP address, device and app information, and ad interaction data.
-                This collection is governed by Google&rsquo;s own privacy practices — see{' '}
-                <a
-                  href="https://policies.google.com/privacy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link underline"
-                >
-                  Google&rsquo;s Privacy Policy
-                </a>{' '}
-                and{' '}
-                <a
-                  href="https://www.google.com/about/company/user-consent-policy/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link underline"
-                >
-                  Google&rsquo;s User Consent Policy
-                </a>
-                .
+                <strong className="text-ink">Advertising data (Google AdMob).</strong> The app shows ads through Google AdMob. Google may collect and use your advertising ID, IP address (which can be used to estimate a general location), device and app information, diagnostic data and how you interact with ads.
               </p>
-              <p className="rounded-sm border border-dashed border-stone px-4 py-3 text-sm text-ink/70">
-                <strong className="text-ink">Unconfirmed / needs verification:</strong> whether the in-game shop
-                and currency system involve real-money in-app purchases (which would mean a payment processor
-                also handles data), and whether any analytics or crash-reporting SDK beyond AdMob is integrated.
-                These details should be confirmed against the current build before this section is treated as
-                final.
+              <p>
+                <strong className="text-ink">Purchases (Google Play).</strong> The optional &ldquo;Remove Ads&rdquo; purchase is processed by Google Play. The app only receives what was bought and a purchase reference so it can unlock and restore the purchase. The developer never sees your card or payment details.
+              </p>
+              <p>
+                The app contains no other analytics or crash-reporting service.
               </p>
             </Section>
 
-            <Section title="Advertising (AdMob)" delay={80}>
+            <Section title="Advertising and Consent" delay={80}>
               <p>
-                Plates &amp; Bites may show ads served through Google AdMob, Google&rsquo;s mobile advertising
-                platform. AdMob can use your mobile advertising identifier (Google Advertising ID on Android, or
-                IDFA on iOS) and other technical data to show ads and measure their performance, and in some
-                cases to personalize the ads you see based on your interests.
+                The app shows banner ads, full-screen ads between levels, and rewarded ads that play only when you choose to watch one for a reward. The &ldquo;Remove Ads&rdquo; purchase removes banner ads and the ads between levels; rewarded ads remain available.
               </p>
               <p>
-                You can limit ad personalization or reset your advertising identifier in your device settings
-                (for example, Android: Settings → Privacy → Ads; iOS: Settings → Privacy &amp; Security →
-                Tracking). Doing so does not stop ads from appearing, but it limits how they are personalized.
+                Where the law requires it, for example in the European Economic Area, the United Kingdom and Switzerland, Google&rsquo;s consent message is shown before ads are requested. Where this applies, you can change your answer in the game under Settings, Privacy Settings.
               </p>
-              <p className="rounded-sm border border-dashed border-stone px-4 py-3 text-sm text-ink/70">
-                <strong className="text-ink">Unconfirmed / needs verification:</strong> the exact AdMob ad
-                formats used (banner, interstitial, rewarded, etc.) and the specific App ID / ad unit
-                configuration. These should be confirmed from the AdMob console and the app&rsquo;s current
-                configuration rather than assumed here.
+              <p>
+                You can also delete or reset your advertising ID in your Android settings under Privacy, Ads. Google explains its own practices in <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="link underline">Google&rsquo;s Privacy Policy</a> and in <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="link underline">how Google uses information from apps that use its services</a>.
               </p>
             </Section>
 
-            <Section title="Data Security" delay={120}>
+            <Section title="Sharing and Security" delay={120}>
               <p>
-                Game progress stored via SharedPreferences stays on your device and is not transmitted by the
-                app to the developer&rsquo;s own servers, because Plates &amp; Bites does not currently operate
-                a backend server for storing player data. Any data processed by AdMob is handled under
-                Google&rsquo;s own security practices, as described in Google&rsquo;s Privacy Policy linked
-                above.
-              </p>
-              <p>
-                If this changes in a future update — for example, if cloud save or account sync is added — this
-                policy will be updated to describe that new handling before it ships.
+                The developer does not sell player data and does not operate a server that stores it. Data handled by AdMob and Google Play is sent directly from your device to Google and is protected under Google&rsquo;s own security practices.
               </p>
             </Section>
 
-            <Section title="Children's Privacy" delay={160}>
-              <p className="rounded-sm border border-dashed border-stone px-4 py-3 text-sm text-ink/70">
-                <strong className="text-ink">Unconfirmed / needs verification:</strong> the app&rsquo;s intended
-                audience and Google Play target age group / content rating have not been confirmed for this
-                policy. That classification determines the correct children&rsquo;s-privacy language (including
-                any COPPA-related obligations and AdMob&rsquo;s child-directed treatment settings) and should be
-                confirmed and reflected here before the app is submitted to Google Play Console with this
-                policy linked.
+            <Section title="Keeping and Deleting Data" delay={160}>
+              <p>
+                Game progress stays on your device until you reset it in the game&rsquo;s settings, clear the app&rsquo;s data or uninstall the app. For data held by Google, use the tools in your Google Account.
               </p>
             </Section>
 
-            <Section title="Your Rights and Choices" delay={200}>
+            <Section title="Children's Privacy" delay={200}>
               <p>
-                You can limit ad personalization or reset your advertising identifier at any time from your
-                device&rsquo;s privacy settings, as described above. Because game progress is stored locally,
-                uninstalling the app removes that locally stored data from your device.
-              </p>
-              <p>
-                Depending on your location, you may have additional rights regarding data collected by
-                third-party services like Google AdMob, such as the right to request access to, correction of,
-                or deletion of that data. Requests about Google&rsquo;s own data handling should be directed to
-                Google through the resources linked in the Advertising section above. For any question about
-                this app specifically, contact us using the details below.
+                Plates &amp; Bites is not directed at children under 13, and we do not knowingly collect personal information from them. If you believe a child has given us personal information, please contact us.
               </p>
             </Section>
 
-            <Section title="Changes to This Policy" delay={240}>
+            <Section title="Your Rights" delay={240}>
               <p>
-                We may update this Privacy Policy as the app evolves — for example, if new features, ad formats,
-                or data processing are added. The &ldquo;Last updated&rdquo; date at the top of this page will
-                reflect the most recent revision, and meaningful changes will be reflected here before they take
-                effect.
+                Depending on where you live, you may have the right to access, correct, delete or object to the use of your personal data, and to withdraw consent at any time. For data handled by Google, please contact Google; for anything about this app, use the contact below.
+              </p>
+            </Section>
+
+            <Section title="Changes to This Policy" delay={260}>
+              <p>
+                If the app changes in a way that affects your data, this page and the date at the top will be updated.
               </p>
             </Section>
 
