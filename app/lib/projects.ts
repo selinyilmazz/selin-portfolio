@@ -172,6 +172,40 @@ export const PROJECTS: Project[] = [
     developmentStatus: 'Moonbrew is currently being prepared for Google Play.',
   },
   {
+    slug: 'cropaganda',
+    image: '/images/projects/cropaganda-cover.jpg',
+    imagePosition: 'left center',
+    name: 'Cropaganda',
+    category: 'Mobile Puzzle Game',
+    description:
+      'A comedy puzzle where players crop innocent photos to fit outrageous newspaper headlines, then see what actually happened.',
+    tags: ['JavaScript', 'HTML5', 'Capacitor', 'Android', 'Google AdMob'],
+    url: null,
+    github: null,
+    overview:
+      'Cropaganda puts players in charge of the most exaggerated newspaper in town. Each case is one photo and a few wild headlines: crop out everything that gives the truth away, print the front page, then see what actually happened.',
+    problem:
+      'Cropping a photo is something everyone already knows how to do. The goal with Cropaganda was to turn that one gesture into a real puzzle: the part that is cut off never comes back, so every headline has to be printed in the right order.',
+    role: 'I led Cropaganda from concept to Android release preparation: game design, level difficulty, visual direction, economy and testing, using AI tools for the artwork and as a development assistant.',
+    howItWorks: [
+      'Pick a headline, drag the edges of the photo until only the \u201cproof\u201d is left in the frame, and print.',
+      'What is cropped away stays away. The next headline must fit into what is left, so the order matters.',
+      'New rules arrive step by step: mirrors, speech bubbles, a logo that must stay in, ropes, moving characters and late guests.',
+      'A solver checks that every case can be completed.',
+    ],
+    keyFeatures: [
+      '100 cases and 354 headlines in 10 chapters',
+      'A reveal after every print that shows the real story',
+      'A new daily case with a flipped photo',
+      'An album of collected front pages to share',
+      'Nine outfits for the reporter',
+      'Playable in English and Turkish',
+    ],
+    gallery: ['home', 'crop', 'actually', 'space'].map((name) => `/images/projects/cropaganda/${name}.jpg`),
+    privacyPolicyUrl: '/cropaganda/privacy-policy',
+    developmentStatus: 'Cropaganda is currently being prepared for Google Play.',
+  },
+  {
     slug: 'virexa',
     image: '/images/projects/virexa.jpg',
     imagePosition: 'center top',
