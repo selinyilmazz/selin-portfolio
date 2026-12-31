@@ -80,7 +80,7 @@ export default function Footer() {
               </Magnetic>
               <Magnetic
                 as="a"
-                href="https://www.linkedin.com/in/selin-yilmaz-589461209/"
+                href="https://www.linkedin.com/in/selin-y%C4%B1lmaz01/"
                 aria-label="LinkedIn"
                 strength={0.35}
                 maxOffset={10}

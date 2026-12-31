@@ -18,8 +18,8 @@ export default function Contact() {
     },
     {
       label: t.contact.links.linkedin,
-      value: 'linkedin.com/in/selin-yilmaz',
-      href: 'https://www.linkedin.com/in/selin-yilmaz-589461209/',
+      value: 'linkedin.com/in/selin-yılmaz01',
+      href: 'https://www.linkedin.com/in/selin-y%C4%B1lmaz01/',
       icon: (
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h4v-9a4 4 0 00-8 0M17 20v-6a4 4 0 00-8 0v6M9 20H5V9h4v11zm-2-13a2 2 0 100-4 2 2 0 000 4z" />
       ),

@@ -108,7 +108,7 @@ const en: TranslationShape = {
     firstName: 'Selin',
     lastName: 'Yılmaz',
     description:
-      'Computer Engineering student building modern web applications and AI-powered solutions with a focus on practical problem solving and clean user experiences.',
+      'Computer Engineer building modern web applications and AI-powered solutions with a focus on practical problem solving and clean user experiences.',
     viewWork: 'View My Work',
     downloadCV: 'Download CV',
     scrollExplore: 'Scroll to explore',
@@ -117,9 +117,9 @@ const en: TranslationShape = {
     languageSwitch: 'Switch language',
   },
   stats: [
-    { value: '5+', label: 'Projects' },
-    { value: 'CE', label: 'Computer Engineering Student' },
-    { value: 'Web · AI · Data', label: 'Focus Areas' },
+    { value: '10+', label: 'Projects' },
+    { value: 'CE', label: 'Computer Engineer' },
+    { value: 'Web · AI · Games', label: 'Focus Areas' },
     { value: 'Always', label: 'Learning, Always Building' },
   ],
   about: {
@@ -200,7 +200,7 @@ const en: TranslationShape = {
     heading: 'Tools & Technologies',
     groups: {
       languages: 'Languages',
-      web: 'Web & Backend',
+      web: 'Web, Mobile & Game Dev',
       ai: 'AI & Data',
       tools: 'Tools & Infrastructure',
     },
@@ -297,7 +297,7 @@ const tr: TranslationShape = {
     firstName: 'Selin',
     lastName: 'Yılmaz',
     description:
-      'Bilgisayar Mühendisliği öğrencisiyim; pratik problem çözmeye ve sade kullanıcı deneyimlerine odaklanarak modern web uygulamaları ve yapay zekâ destekli çözümler geliştiriyorum.',
+      'Bilgisayar Mühendisiyim; pratik problem çözmeye ve sade kullanıcı deneyimlerine odaklanarak modern web uygulamaları ve yapay zekâ destekli çözümler geliştiriyorum.',
     viewWork: 'Çalışmalarımı Gör',
     downloadCV: 'Özgeçmiş İndir',
     scrollExplore: 'Kaydırarak keşfet',
@@ -306,9 +306,9 @@ const tr: TranslationShape = {
     languageSwitch: 'Dili değiştir',
   },
   stats: [
-    { value: '5+', label: 'Proje' },
-    { value: 'BM', label: 'Bilgisayar Mühendisliği Öğrencisi' },
-    { value: 'Web · AI · Veri', label: 'Odak Alanları' },
+    { value: '10+', label: 'Proje' },
+    { value: 'BM', label: 'Bilgisayar Mühendisi' },
+    { value: 'Web · AI · Oyun', label: 'Odak Alanları' },
     { value: 'Daima', label: 'Sürekli Öğreniyor, Sürekli Üretiyor' },
   ],
   about: {
@@ -389,7 +389,7 @@ const tr: TranslationShape = {
     heading: 'Araçlar ve Teknolojiler',
     groups: {
       languages: 'Diller',
-      web: 'Web ve Backend',
+      web: 'Web, Mobil ve Oyun Geliştirme',
       ai: 'Yapay Zekâ ve Veri',
       tools: 'Araçlar ve Altyapı',
     },

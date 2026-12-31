@@ -19,9 +19,9 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: 'Selin Yılmaz — Software Developer in Progress',
+  title: 'Selin Yılmaz — Software Developer',
   description:
-    'Portfolio of Selin Yılmaz, a Computer Engineering student building meaningful, user-focused solutions with modern technologies.',
+    'Portfolio of Selin Yılmaz, a Computer Engineer building meaningful, user-focused solutions with modern technologies.',
 };
 
 // Applies the stored (or system) theme before the page paints, so there's
