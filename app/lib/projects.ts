@@ -134,7 +134,9 @@ export const PROJECTS: Project[] = [
       'League and achievement systems',
       'Level progression and unlockable content',
     ],
-    gallery: [],
+    gallery: ['prep', 'serve', 'restaurant', 'levels', 'recipes'].map(
+      (name) => `/images/projects/plates-and-bites/${name}.jpg`
+    ),
     privacyPolicyUrl: '/plates-and-bites/privacy-policy',
   },
   {
