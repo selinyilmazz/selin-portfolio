@@ -237,8 +237,8 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'aventra',
-    image: '/images/projects/aventra.jpg',
-    imagePosition: 'center 62%',
+    image: '/images/projects/aventra-cover.png',
+    imagePosition: 'center',
     name: 'Aventra',
     category: 'AI Travel Companion',
     description:
@@ -263,7 +263,7 @@ export const PROJECTS: Project[] = [
       'Personal travel memory notebook',
     ],
     visualDesignNote:
-      "Aventra's cover illustrates the app's own premise — a friendly AI companion along for the trip — as a small astronaut-style robot mascot surrounded by landmarks like the Eiffel Tower, Big Ben and the Statue of Liberty, with the bold \"Aventra\" wordmark front and center. It's the same premium 3D-illustrated poster style used across the newer projects, just arrived at independently for this one.",
+      "Aventra's cover illustrates the app's own premise — a friendly AI companion along for the trip — as a small astronaut-helmet robot mascot waving amid landmarks like the Eiffel Tower, Big Ben, the Statue of Liberty and a pyramid, with a plane and hot air balloons overhead and the bold \"Aventra\" wordmark and tagline front and center. Same premium 3D-illustrated poster style used across the other projects, in a warm cream, sage-green and gold vintage-travel-poster palette that fits the product's own branding.",
   },
   {
     slug: 'market-price-comparison',
