@@ -183,6 +183,11 @@ const en: TranslationShape = {
         description:
           'A colorful harbor puzzle where players send containers to the ship of the same color before the dock jams. Live on iOS and Android.',
       },
+      'cropaganda': {
+        category: 'Mobile Puzzle Game',
+        description:
+          'A comedy puzzle where players crop innocent photos to fit outrageous newspaper headlines, then see what actually happened.',
+      },
       'moonbrew': {
         category: 'Mobile Puzzle Game',
         description:
@@ -366,6 +371,11 @@ const tr: TranslationShape = {
         category: 'Mobil Bulmaca Oyunu',
         description:
           'Oyuncuların konteynerleri, liman tıkanmadan aynı renkteki gemiye gönderdiği renkli bir liman bulmacası. iOS ve Android\'de yayında.',
+      },
+      'cropaganda': {
+        category: 'Mobil Bulmaca Oyunu',
+        description:
+          'Oyuncuların masum fotoğrafları abartılı gazete manşetlerine uyacak şekilde kırptığı, sonra aslında ne olduğunu gördüğü komik bir bulmaca oyunu.',
       },
       'moonbrew': {
         category: 'Mobil Bulmaca Oyunu',
