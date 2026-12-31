@@ -206,6 +206,40 @@ export const PROJECTS: Project[] = [
     developmentStatus: 'Cropaganda is currently being prepared for Google Play.',
   },
   {
+    slug: 'letter-bandit',
+    image: '/images/projects/letter-bandit-cover.jpg',
+    imagePosition: '20% center',
+    name: 'Letter Bandit',
+    category: 'Mobile Word Puzzle',
+    description:
+      'A cozy word puzzle where a cheeky raccoon steals a letter from one word and slips it into another. Every theft must leave a real word behind.',
+    tags: ['JavaScript', 'HTML5', 'Capacitor', 'Android', 'Google AdMob'],
+    url: null,
+    github: 'https://github.com/selinyilmazz/letter-bandit-showcase',
+    overview:
+      'In Letter Bandit, players help a little raccoon with a sack full of letters. Take the R out of CROW and a COW is left; slip that R into another word and it changes too. Each of the 120 levels asks for a few target words within a limited number of moves.',
+    problem:
+      'Most word games ask players to build words from loose letters. The goal with Letter Bandit was to turn that around: the words are already there, and one stolen letter changes two of them at once, so every move has to be planned.',
+    role: 'I led Letter Bandit from concept to Android release preparation: game design, level difficulty, visual direction, economy and testing, using AI tools for the artwork and as a development assistant.',
+    howItWorks: [
+      'Tap a letter to steal it. It goes into the sack, and the word left behind must still be a real word.',
+      'Tap another word to slip the letter in. Reach all target words before the moves run out.',
+      'New twists arrive step by step: locked, frozen and sticky letters, twins, jokers and picture targets.',
+      'From time to time a guard is listening, and wrong words ring the alarm bells.',
+    ],
+    keyFeatures: [
+      '120 levels in 10 areas',
+      'Separate levels for English and Turkish',
+      'Picture targets with hidden words',
+      'A daily gift and a daily bonus puzzle',
+      'Six costumes and five backgrounds to collect',
+      'No timer on the levels',
+    ],
+    gallery: ['home', 'play', 'map', 'costumes'].map((name) => `/images/projects/letter-bandit/${name}.jpg`),
+    privacyPolicyUrl: '/letter-bandit/privacy-policy',
+    developmentStatus: 'Letter Bandit is currently being prepared for Google Play and has been submitted for a closed test.',
+  },
+  {
     slug: 'virexa',
     image: '/images/projects/virexa-cover.png',
     imagePosition: 'center',

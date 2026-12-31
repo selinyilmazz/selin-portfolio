@@ -183,6 +183,11 @@ const en: TranslationShape = {
         description:
           'A colorful harbor puzzle where players send containers to the ship of the same color before the dock jams. Live on iOS and Android.',
       },
+      'letter-bandit': {
+        category: 'Mobile Word Puzzle',
+        description:
+          'A cozy word puzzle where a cheeky raccoon steals a letter from one word and slips it into another. Every theft must leave a real word behind.',
+      },
       'cropaganda': {
         category: 'Mobile Puzzle Game',
         description:
@@ -371,6 +376,11 @@ const tr: TranslationShape = {
         category: 'Mobil Bulmaca Oyunu',
         description:
           'Oyuncuların konteynerleri, liman tıkanmadan aynı renkteki gemiye gönderdiği renkli bir liman bulmacası. iOS ve Android\'de yayında.',
+      },
+      'letter-bandit': {
+        category: 'Mobil Kelime Oyunu',
+        description:
+          'Sevimli bir rakunun bir kelimeden harf çalıp başka bir kelimeye sakladığı bir kelime bulmacası. Her hırsızlıktan sonra geride gerçek bir kelime kalmalı.',
       },
       'cropaganda': {
         category: 'Mobil Bulmaca Oyunu',
