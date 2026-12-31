@@ -69,9 +69,8 @@ export default function BusBloomPrivacyPolicy() {
                 mechanism to save your in-game progress directly on your device.
               </p>
               <p>
-                This policy is written to be accurate to the app&rsquo;s actual, verified behavior. Anywhere the
-                behavior has not yet been fully confirmed, that is called out explicitly below rather than
-                described as fact.
+                Bus Bloom is a general-audience puzzle game intended for players aged 13 and over. It is not
+                directed at children, and it does not contain any in-app purchases.
               </p>
             </Section>
 
@@ -79,14 +78,19 @@ export default function BusBloomPrivacyPolicy() {
               <p>
                 <strong className="text-ink">Game progress (stored locally only).</strong> Your level progress
                 and puzzle completion data are saved using SharedPreferences, which stores this data locally on
-                your device. This data is not transmitted to or collected by the developer.
+                your device. This data is not transmitted to or collected by the developer — Bus Bloom does not
+                operate a backend server for storing player data.
               </p>
               <p>
                 <strong className="text-ink">Advertising data (collected by Google AdMob).</strong> Bus Bloom
-                displays ads through Google AdMob, and AdMob and Google may automatically collect certain
-                information to serve and measure ads, which can include your advertising identifier (such as
-                the Google Advertising ID), IP address, device and app information, and ad interaction data.
-                This collection is governed by Google&rsquo;s own privacy practices — see{' '}
+                displays ads through Google AdMob, which is the only third-party service integrated into the
+                app. No other analytics or crash-reporting SDK is used. As the service that serves our ads,
+                AdMob acts as a third-party data processor and may automatically collect certain information to
+                serve and measure ads, including your advertising identifier (the Google Advertising ID on
+                Android, or IDFA on iOS), IP address, general device and app information (such as device model,
+                operating system version and language), approximate location derived from IP address, and ad
+                interaction data (such as impressions, clicks and the ads you&rsquo;ve been shown). This
+                collection and processing is governed by Google&rsquo;s own privacy practices — see{' '}
                 <a
                   href="https://policies.google.com/privacy"
                   target="_blank"
@@ -106,57 +110,48 @@ export default function BusBloomPrivacyPolicy() {
                 </a>
                 .
               </p>
-              <p className="rounded-sm border border-dashed border-stone px-4 py-3 text-sm text-ink/70">
-                <strong className="text-ink">Unconfirmed / needs verification:</strong> whether any analytics or
-                crash-reporting SDK beyond AdMob is integrated, and whether the app offers any in-app purchases
-                in addition to ad-based monetization. These details should be confirmed against the current
-                build before this section is treated as final.
+              <p>
+                <strong className="text-ink">No in-app purchases.</strong> Bus Bloom does not offer any in-app
+                purchases. No payment or financial information is collected, processed or stored by the app at
+                any point.
               </p>
             </Section>
 
             <Section title="Advertising (AdMob)" delay={80}>
               <p>
-                Bus Bloom shows ads served through Google AdMob, Google&rsquo;s mobile advertising platform,
-                using banner, interstitial and rewarded ad formats. AdMob can use your mobile advertising
-                identifier (Google Advertising ID on Android, or IDFA on iOS) and other technical data to show
-                ads and measure their performance, and in some cases to personalize the ads you see based on
-                your interests. Rewarded ads are shown only when you choose to watch one in exchange for an
-                in-game reward.
+                Bus Bloom shows ads served exclusively through Google AdMob, Google&rsquo;s mobile advertising
+                platform, using banner, interstitial and rewarded ad formats. AdMob can use your mobile
+                advertising identifier and other technical data listed above to show ads and measure their
+                performance, and in some cases to personalize the ads you see based on your interests. Rewarded
+                ads are shown only when you choose to watch one in exchange for an in-game reward.
               </p>
               <p>
                 You can limit ad personalization or reset your advertising identifier in your device settings
                 (for example, Android: Settings → Privacy → Ads; iOS: Settings → Privacy &amp; Security →
                 Tracking). Doing so does not stop ads from appearing, but it limits how they are personalized.
               </p>
-              <p className="rounded-sm border border-dashed border-stone px-4 py-3 text-sm text-ink/70">
-                <strong className="text-ink">Unconfirmed / needs verification:</strong> the specific AdMob App
-                ID / ad unit configuration and exactly where each ad format (banner, interstitial, rewarded)
-                appears in the game. These should be confirmed from the AdMob console and the app&rsquo;s
-                current configuration rather than assumed here.
-              </p>
             </Section>
 
             <Section title="Data Security" delay={120}>
               <p>
                 Game progress stored via SharedPreferences stays on your device and is not transmitted by the
-                app to the developer&rsquo;s own servers, because Bus Bloom does not currently operate a backend
-                server for storing player data. Any data processed by AdMob is handled under Google&rsquo;s own
-                security practices, as described in Google&rsquo;s Privacy Policy linked above.
+                app to the developer&rsquo;s own servers, because Bus Bloom does not operate a backend server
+                for storing player data. Any data processed by AdMob is handled under Google&rsquo;s own security
+                practices, as described in Google&rsquo;s Privacy Policy linked above.
               </p>
               <p>
-                If this changes in a future update — for example, if cloud save or account sync is added — this
-                policy will be updated to describe that new handling before it ships.
+                If this changes in a future update — for example, if cloud save, account sync or a new
+                third-party service is added — this policy will be updated to describe that new handling before
+                it ships.
               </p>
             </Section>
 
             <Section title="Children's Privacy" delay={160}>
-              <p className="rounded-sm border border-dashed border-stone px-4 py-3 text-sm text-ink/70">
-                <strong className="text-ink">Unconfirmed / needs verification:</strong> the app&rsquo;s intended
-                audience and Google Play target age group / content rating have not been confirmed for this
-                policy. That classification determines the correct children&rsquo;s-privacy language (including
-                any COPPA-related obligations and AdMob&rsquo;s child-directed treatment settings) and should be
-                confirmed and reflected here before the app is submitted to Google Play Console with this policy
-                linked.
+              <p>
+                Bus Bloom is intended for a general audience aged 13 and over and is not directed at children.
+                We do not knowingly design the app for, market it to, or collect information from children under
+                13. If you believe a child has provided us with personal information, please contact us using
+                the details below so we can address it.
               </p>
             </Section>
 

@@ -173,8 +173,8 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'virexa',
-    image: '/images/projects/virexa.jpg',
-    imagePosition: 'center top',
+    image: '/images/projects/virexa-cover.png',
+    imagePosition: 'center',
     name: 'Virexa',
     category: 'AI-Powered News Platform',
     description:
@@ -183,9 +183,9 @@ export const PROJECTS: Project[] = [
     url: 'https://news.selinyilmaz.dev',
     github: null,
     overview:
-      'Virexa is a technology-focused news platform that brings programming, AI, cloud and open-source coverage together in a single, fast-loading feed — built to feel like a proper newsroom rather than a generic aggregator.',
+      'Virexa is a technology-focused news platform that brings programming, AI, cloud and open-source coverage together into a single, fast-loading feed — built to feel like a proper newsroom curated by a tireless AI assistant, rather than a generic link aggregator.',
     problem:
-      "Developers and tech enthusiasts often have to check a dozen different sites and changelogs to stay current. Virexa's goal was to bring that information into one place, summarized and organized so it's actually readable in a few minutes.",
+      "Developers and tech enthusiasts often have to check a dozen different sites, changelogs and release notes just to stay current. Virexa's goal was to bring all of that into one place, summarized and organized so the important parts are actually readable in a few minutes instead of an hour of tab-switching.",
     role: 'I designed and built Virexa end-to-end — from the content architecture and AI summarization pipeline to the interface itself.',
     howItWorks: [
       'Articles and releases are pulled together and organized into sections like AI, Programming, Cloud, Security and Developer Hub.',
@@ -198,6 +198,8 @@ export const PROJECTS: Project[] = [
       'Most-read and latest developer-release tracking',
       'Clean, minimal, fast-loading interface',
     ],
+    visualDesignNote:
+      "Virexa's cover leans into the product's own indigo-and-violet \"V\" brand mark: a cheerful AI assistant character sits at its desk surrounded by floating news cards, a globe and code snippets, reading through the day's stories so the reader doesn't have to. The glowing, newsroom-at-night palette ties the illustration back to the site's own dark, tech-forward identity.",
   },
   {
     slug: 'aventra',
@@ -226,11 +228,13 @@ export const PROJECTS: Project[] = [
       'Digital tour guides for destinations',
       'Personal travel memory notebook',
     ],
+    visualDesignNote:
+      "Aventra's cover illustrates the app's own premise — a friendly AI companion along for the trip — as a small astronaut-style robot mascot surrounded by landmarks like the Eiffel Tower, Big Ben and the Statue of Liberty, with the bold \"Aventra\" wordmark front and center. It's the same premium 3D-illustrated poster style used across the newer projects, just arrived at independently for this one.",
   },
   {
     slug: 'market-price-comparison',
-    image: '/images/projects/market-price-comparison.jpg',
-    imagePosition: 'center top',
+    image: '/images/projects/market-price-comparison-cover.png',
+    imagePosition: 'center',
     name: 'Market Price Comparison',
     category: 'Web Application',
     description:
@@ -239,9 +243,9 @@ export const PROJECTS: Project[] = [
     url: null,
     github: null,
     overview:
-      'Market Price Comparison is a web app that lets users build a cart of everyday grocery items and see how the total cost compares across different markets, so they can shop at the best price.',
+      'Market Price Comparison is a web app that lets users build a cart of everyday grocery items and see, at a glance, how the total cost stacks up across different markets — so they can shop at whichever one is actually cheapest that week.',
     problem:
-      'Grocery prices vary a lot between markets, but comparing them by hand is tedious. The goal was a simple tool where you add the products you actually buy and immediately see which market offers the best total.',
+      'Grocery prices vary a lot between markets, but comparing them item by item, by hand, is tedious and easy to get wrong. The goal was a simple tool where you add the products you actually buy and immediately see which market offers the best total for that exact basket.',
     role: 'I designed and built this project end-to-end, from the FastAPI backend to the React frontend.',
     howItWorks: [
       'Users browse or search products and add the ones they want to compare to a cart.',
@@ -254,11 +258,13 @@ export const PROJECTS: Project[] = [
       'Dashboard view of price trends',
       'Simple management view for catalog upkeep',
     ],
+    visualDesignNote:
+      "The cover illustration reframes the app's core idea — comparing baskets across markets — as a small scene: a cheerful robot pushing a grocery cart past a row of market stalls, with the best price highlighted in green. The fresh green-and-blue palette and friendly storefronts keep the tone approachable rather than spreadsheet-like, matching the game covers' premium illustrated style.",
   },
   {
     slug: 'playable-ad-generator',
-    image: '/images/projects/playable-ad-generator.jpg',
-    imagePosition: 'center top',
+    image: '/images/projects/playable-ad-generator-cover.png',
+    imagePosition: 'center',
     name: 'Playable Ad Generator',
     category: 'Game Development Tool',
     description: 'Automation tool for generating playable ads in casual puzzle games.',
@@ -266,9 +272,9 @@ export const PROJECTS: Project[] = [
     url: 'https://playable.selinyilmaz.dev',
     github: null,
     overview:
-      'Playable Ad Generator turns a short text description of a game idea into a working, testable playable ad — going from prompt to a playable build without hand-building it in a game engine every time.',
+      'Playable Ad Generator turns a short text description of a game idea into a working, testable playable ad — going from a plain-language prompt to a playable build without a developer hand-assembling it in a game engine every single time.',
     problem:
-      'Producing playable ads for casual games usually means a developer builds each one by hand, which is slow when many variations are needed quickly. The goal was to let someone describe the gameplay in plain language and get a working playable to test.',
+      'Producing playable ads for casual games usually means a developer builds each variation by hand, which quickly becomes a bottleneck when many concepts need to be tested fast. The goal was to let someone describe the gameplay in plain language and get back a working playable to try, iterate on and score.',
     role: 'Developed in a work/internship context, where I contributed to the automation tooling that turns prompts into playable builds.',
     howItWorks: [
       'A short prompt describing the desired gameplay is submitted through the interface.',
@@ -281,11 +287,13 @@ export const PROJECTS: Project[] = [
       'Live in-browser preview (portrait & landscape)',
       'AI quality scoring for generated builds',
     ],
+    visualDesignNote:
+      "The cover plays on the tool's own idea — a prompt turning into a playable — as a small robot wizard conjuring a finished mini-game out of a floating text prompt with a wave of its wand. The dark charcoal background with warm gold and amber glow nods to the product's own premium dark-and-gold interface.",
   },
   {
     slug: 'unity-auto-playbot',
-    image: '/images/projects/unity-auto-playbot.jpg',
-    imagePosition: 'center top',
+    image: '/images/projects/unity-auto-playbot-cover.png',
+    imagePosition: 'center',
     name: 'Unity Auto-Playbot',
     category: 'QA Automation Tool',
     description:
@@ -294,9 +302,9 @@ export const PROJECTS: Project[] = [
     url: null,
     github: null,
     overview:
-      'Unity Auto-Playbot is an automated playtesting tool that runs simulated players — with different behavior profiles — through a game’s levels to measure difficulty, success rate and possible issues before a human ever plays it.',
+      'Unity Auto-Playbot is an automated playtesting tool that runs simulated players — each with a different behavior profile — through a game\u2019s levels to measure difficulty, success rate and possible issues long before a human ever picks up the build.',
     problem:
-      'Manually playtesting every level and variation of a game is slow and inconsistent. The goal was an automated tester that can run many playthroughs quickly and flag levels that are too easy, too hard, or behave unexpectedly.',
+      'Manually playtesting every level and variation of a game is slow, repetitive and inconsistent from one tester to the next. The goal was an automated tester that can run many playthroughs quickly and reliably flag levels that are too easy, too hard, or behaving unexpectedly.',
     role: 'Developed during my hardware-team internship at Unico, where I built the automation and reporting side of the tool.',
     howItWorks: [
       'Simulated player profiles (careful, normal, impulsive) attempt each level a configurable number of times.',
@@ -309,6 +317,8 @@ export const PROJECTS: Project[] = [
       'Success-rate and performance dashboards',
       'Visual profile-vs-level comparison',
     ],
+    visualDesignNote:
+      'The cover shows the tool\u2019s own job in one scene: a small headset-wearing robot playing a level on a floating screen while a radar sweep and a crossed-out bug mark the automated QA pass happening in the background. The dark purple and electric-cyan palette mirrors the look of the actual results dashboard.',
   },
 ];
 
